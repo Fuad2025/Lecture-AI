@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .body { fill: none; stroke: #16233b; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .swipe { fill: #ffe45c; }
+    @media (prefers-color-scheme: dark) { .body { stroke: #e8ecf6; } }
+  </style>
+  <rect class="swipe" x="3" y="14" width="26" height="8" rx="4"/>
+  <path class="body" d="M9 3h9.5L25 9.5V27a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>
+  <path class="body" d="M11 18h10"/>
+</svg>

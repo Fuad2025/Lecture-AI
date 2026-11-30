@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ course_label }}{% endblock %}
+
+{% block content %}
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/dashboard">{{ courses_label }}</a>
+  <span class="sep" aria-hidden="true">/</span>
+  <span id="crumb-name" aria-current="page">Loading&hellip;</span>
+</nav>
+
+<div class="page-head">
+  <div>
+    <h1 class="h2" id="course-title">Loading&hellip;</h1>
+    <div class="chips mt-2" id="course-chips"></div>
+  </div>
+</div>
+<p class="text-muted mb-4 d-none" id="course-desc"></p>
+
+<div id="alert-box"></div>
+
+<section class="panel" aria-labelledby="upload-heading">
+  <div class="panel-head"><h2 class="h5" id="upload-heading">Add materials</h2></div>
+  <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Choose files to upload, or drop them here">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+    <span><strong>Drop files here</strong> or click to choose</span>
+    <span class="small">PDF, DOCX, PPTX or TXT, up to 16 MB each. Scanned PDFs need selectable text.</span>
+  </div>
+  <input type="file" id="file-input" accept=".pdf,.docx,.pptx,.txt" multiple hidden>
+  <ul id="upload-queue" class="upload-queue" aria-live="polite"></ul>
+</section>
+
+<section class="panel" aria-labelledby="materials-heading">
+  <div class="panel-head">
+    <h2 class="h5" id="materials-heading">Materials</h2>
+    <span class="text-muted small" id="materials-count"></span>
+  </div>
+  <div id="doc-list" aria-busy="true"></div>
+</section>
+
+<section class="panel" aria-labelledby="perf-heading">
+  <div class="panel-head"><h2 class="h5" id="perf-heading">Performance in this {{ course_label|lower }}</h2></div>
+  <div id="course-perf" aria-busy="true"></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/performance.js') }}"></script>
+<script src="{{ url_for('static', filename='js/course.js') }}"></script>
+{% endblock %}

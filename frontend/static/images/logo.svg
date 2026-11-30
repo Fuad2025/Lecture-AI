@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="64" height="64" role="img" aria-label="Lecture AI">
+  <!-- One page, one highlighter swipe. Body = currentColor, swipe = --marker (fallback = the light-theme marker). -->
+  <rect x="3" y="14.5" width="26" height="7" rx="3.5" style="fill: var(--marker, #ffe45c)"/>
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 3h9.5L25 9.5V27a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>
+    <path d="M11 10h4M11 18h10M11 24h7"/>
+  </g>
+</svg>

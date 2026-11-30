@@ -1,0 +1,11 @@
+{# The ONE logo: a page with a single highlighter swipe, plus the wordmark.
+   Used by the header, the auth pages and the welcome screen via {% include "_logo.html" %}.
+   Body = currentColor, swipe = --marker. The same shapes live in static/images/logo.svg. #}
+<span class="logo" role="img" aria-label="Lecture AI">
+  <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    <rect class="logo-marker" x="3" y="14.5" width="26" height="7" rx="3.5"/>
+    <path class="logo-body" d="M9 3h9.5L25 9.5V27a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>
+    <path class="logo-body" d="M11 10h4M11 18h10M11 24h7"/>
+  </svg>
+  <span class="logo-word" aria-hidden="true">Lecture AI</span>
+</span>

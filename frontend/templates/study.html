@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% block title %}Study{% endblock %}
+
+{% block content %}
+<div class="study-wrap">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="/dashboard">{{ courses_label }}</a>
+    <span class="sep" aria-hidden="true">/</span>
+    <a href="/dashboard" id="crumb-course">&hellip;</a>
+    <span class="sep" aria-hidden="true">/</span>
+    <span id="crumb-doc" aria-current="page">Loading&hellip;</span>
+  </nav>
+
+  <h1 id="doc-title" class="h2 mb-2">Loading&hellip;</h1>
+  <div class="chips mb-4" id="doc-meta"></div>
+  <div id="alert-box"></div>
+
+  <div class="study-tabs" role="tablist" aria-label="Study tools" id="study-tabs">
+    <button type="button" class="study-tab" role="tab" id="tab-summary" data-tab="summary" data-icon="file" aria-controls="panel-summary" aria-selected="true">Summary</button>
+    <button type="button" class="study-tab" role="tab" id="tab-quiz" data-tab="quiz" data-icon="help" aria-controls="panel-quiz" aria-selected="false" tabindex="-1">Quiz</button>
+    <button type="button" class="study-tab" role="tab" id="tab-flashcards" data-tab="flashcards" data-icon="cards" aria-controls="panel-flashcards" aria-selected="false" tabindex="-1">Flashcards</button>
+    <button type="button" class="study-tab" role="tab" id="tab-chat" data-tab="chat" data-icon="chat" aria-controls="panel-chat" aria-selected="false" tabindex="-1">Chat</button>
+    <button type="button" class="study-tab" role="tab" id="tab-history" data-tab="history" data-icon="chart" aria-controls="panel-history" aria-selected="false" tabindex="-1">History</button>
+  </div>
+
+  <!-- ===== Summary ===== -->
+  <section class="panel tab-panel" id="panel-summary" role="tabpanel" aria-labelledby="tab-summary" tabindex="0">
+    <div id="summary-empty" class="state-box">
+      <div class="state-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+      <p class="state-title">No summary yet</p>
+      <p class="state-text">Get a short summary of this document. It is saved, so you only wait once.</p>
+      <button type="button" id="summary-btn" class="btn btn-primary mt-3">Generate summary</button>
+    </div>
+    <div id="summary-loading" class="d-none" aria-live="polite">
+      <div class="loading-note"><span class="spinner-border spinner-border-sm" aria-hidden="true"></span><span id="summary-loading-text">Reading your document&hellip;</span></div>
+      <div id="summary-skeleton"></div>
+    </div>
+    <div id="summary-content" class="d-none">
+      <div class="panel-head">
+        <h2 class="h5">Summary</h2>
+        <button type="button" id="copy-summary" class="btn btn-outline-secondary btn-sm">Copy</button>
+      </div>
+      <div id="summary-text" class="summary-text"></div>
+    </div>
+  </section>
+
+  <!-- ===== Quiz ===== -->
+  <section class="panel tab-panel" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" tabindex="0" hidden>
+    <div id="quiz-setup">
+      <h2 class="h5 mb-3">Practice quiz</h2>
+      <form id="quiz-form" novalidate>
+        <div class="row g-4 mb-4">
+          <div class="col-sm-6">
+            <label for="num-questions" class="form-label">Number of questions</label>
+            <div class="stepper">
+              <button type="button" id="num-minus" aria-label="One fewer question">&minus;</button>
+              <input type="number" id="num-questions" min="1" max="20" value="5" inputmode="numeric">
+              <button type="button" id="num-plus" aria-label="One more question">+</button>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <span class="form-label d-block" id="difficulty-label">Difficulty</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="difficulty-label">
+              <input type="radio" name="difficulty" id="diff-easy" value="easy"><label for="diff-easy">Easy</label>
+              <input type="radio" name="difficulty" id="diff-medium" value="medium" checked><label for="diff-medium">Medium</label>
+              <input type="radio" name="difficulty" id="diff-hard" value="hard"><label for="diff-hard">Hard</label>
+            </div>
+          </div>
+        </div>
+        <button type="submit" id="quiz-btn" class="btn btn-primary">Generate quiz</button>
+      </form>
+    </div>
+
+    <div id="quiz-run" class="d-none">
+      <div class="quiz-bar">
+        <div class="quiz-bar-top">
+          <strong>Quiz</strong>
+          <span id="quiz-progress-text" aria-live="polite">0 of 0 answered</span>
+        </div>
+        <div class="progress-thin"><div class="quiz-fill" id="quiz-fill"></div></div>
+        <div class="dots" id="quiz-dots" aria-label="Jump to a question"></div>
+      </div>
+      <div id="quiz-questions"></div>
+      <button type="button" id="submit-btn" class="btn btn-primary">Submit answers</button>
+    </div>
+
+    <div id="quiz-results" class="d-none">
+      <h2 class="h5">Results</h2>
+      <div id="score-box"></div>
+      <div class="dots mb-4" id="result-dots" aria-label="Jump to a result"></div>
+      <div id="results-list"></div>
+      <div class="d-flex gap-2 flex-wrap mt-3">
+        <button type="button" id="retake-btn" class="btn btn-outline-primary">Retake this quiz</button>
+        <button type="button" id="new-quiz-btn" class="btn btn-outline-secondary">Make a new quiz</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Flashcards ===== -->
+  <section class="panel tab-panel" id="panel-flashcards" role="tabpanel" aria-labelledby="tab-flashcards" tabindex="0" hidden>
+    <form id="fc-form" class="d-flex flex-wrap align-items-end gap-3 mb-4" novalidate>
+      <div>
+        <label for="fc-count" class="form-label">Number of cards</label>
+        <div class="stepper">
+          <button type="button" id="fc-minus" aria-label="One fewer card">&minus;</button>
+          <input type="number" id="fc-count" min="5" max="30" value="10" inputmode="numeric">
+          <button type="button" id="fc-plus" aria-label="One more card">+</button>
+        </div>
+      </div>
+      <button type="submit" id="fc-btn" class="btn btn-primary">Generate flashcards</button>
+    </form>
+    <div id="fc-area" aria-live="polite"></div>
+  </section>
+
+  <!-- ===== Chat ===== -->
+  <section class="panel tab-panel" id="panel-chat" role="tabpanel" aria-labelledby="tab-chat" tabindex="0" hidden>
+    <div class="panel-head">
+      <h2 class="h5">Ask about this document</h2>
+      <button type="button" id="chat-clear" class="btn btn-outline-secondary btn-sm" disabled>Clear chat</button>
+    </div>
+    <div id="chat-notice" class="chat-notice d-none" role="note"></div>
+    <div id="chat-log" class="chat-log" role="log" aria-live="polite" aria-label="Conversation"></div>
+    <form id="chat-form" class="chat-form" novalidate>
+      <div class="flex-grow-1">
+        <label for="chat-input" class="visually-hidden">Your question</label>
+        <textarea id="chat-input" class="form-control" rows="1" maxlength="1000" placeholder="Ask a question about this document"></textarea>
+        <div class="d-flex justify-content-between mt-1 small text-muted">
+          <span><kbd>Enter</kbd> to send, <kbd>Shift</kbd> + <kbd>Enter</kbd> for a new line</span>
+          <span id="chat-counter">0 / 1000</span>
+        </div>
+      </div>
+      <button type="submit" id="chat-send" class="btn btn-primary" aria-label="Send" disabled>Send</button>
+    </form>
+  </section>
+
+  <!-- ===== History ===== -->
+  <section class="panel tab-panel" id="panel-history" role="tabpanel" aria-labelledby="tab-history" tabindex="0" hidden>
+    <h2 class="h5 mb-3">Quiz history for this document</h2>
+    <div id="history-box" aria-live="polite"></div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/performance.js') }}"></script>
+<script src="{{ url_for('static', filename='js/flashcards.js') }}"></script>
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+<script src="{{ url_for('static', filename='js/study.js') }}"></script>
+{% endblock %}
