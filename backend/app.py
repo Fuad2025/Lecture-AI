@@ -3,6 +3,7 @@ import os
 from dotenv import load_dotenv
 from flask import Flask, jsonify, redirect, request, url_for
 from flask_login import LoginManager
+from flask_migrate import Migrate
 
 from backend.models import db, User
 from backend.routes import main
@@ -14,6 +15,7 @@ BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 load_dotenv(os.path.join(BASE_DIR, ".env"))
 
 login_manager = LoginManager()
+migrate = Migrate(render_as_batch=True)
 
 
 @login_manager.user_loader
@@ -48,13 +50,9 @@ def create_app():
     os.makedirs(app.instance_path, exist_ok=True)
 
     db.init_app(app)
+    migrate.init_app(app, db)
     login_manager.init_app(app)
     app.register_blueprint(main)
-
-    # Create the tables if they don't exist yet
-    with app.app_context():
-        db.create_all()
-
 
     @app.errorhandler(413)
     def file_too_large(error):
