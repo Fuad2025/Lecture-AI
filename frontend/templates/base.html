@@ -135,8 +135,6 @@
   {% endif %}
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  {# TEMPORARY (E1): delete this line and static/js/mock-api.js before release. It does nothing unless the URL has ?mock=1 #}
-  <script src="{{ url_for('static', filename='js/mock-api.js') }}"></script>
   <script src="{{ url_for('static', filename='js/api.js') }}"></script>
   <script src="{{ url_for('static', filename='js/shell.js') }}"></script>
   {% block scripts %}{% endblock %}

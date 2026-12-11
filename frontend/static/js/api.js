@@ -77,7 +77,6 @@ function deleteRequest(url) { return apiFetch(url, { method: "DELETE" }); }
 // Upload with a progress callback (fetch cannot report upload progress, XMLHttpRequest can).
 // onProgress receives a number from 0 to 1. Returns the same {success, ...} object as apiFetch.
 function uploadFile(url, formData, onProgress) {
-  if (window.MOCK_API) return window.MOCK_API.upload(url, formData, onProgress); // temporary, see mock-api.js
   return new Promise(function (resolve) {
     const xhr = new XMLHttpRequest();
     xhr.open("POST", url);
